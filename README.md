@@ -7,17 +7,18 @@ Ce projet s'inscrit dans le cadre de mon Master 1 de Mathématiques Appliquées 
 
 Le but de cette simulation est de dépasser les limites du modèle déterministe SEIR classique, en intégrant des variables stochastiques pour étudier l'impact réel des stratégies de contrôle (réduction des déplacements aériens vs restrictions sanitaires).
 
-## Technologies et Approche
+## Technologies et Outils
 * **Langage :** Python
 * **Librairies :** NumPy, Pandas, Matplotlib
-* **Modélisation Mathématique :** 
-  * Modèle SEIR probabiliste (Susceptibles, Exposés, Infectieux, Rétablis).
-  * Prise en compte du délai d'incubation et du temps d'infection via des matrices tridimensionnelles.
-  * Modélisation des flux de population inter-villes par des tirages aléatoires.
+* **Concepts Mathématiques :** 
+  * Modèle SEIR probabiliste à temps discret (Susceptibles, Exposés, Infectieux, Rétablis).
+  * Utilisation de lois de probabilité pour simuler les variables aléatoires correspondant aux nouvelles expositions, aux transitions entre les états de la maladie et aux déplacements spatiaux.
+  * Équations à retard : les probabilités de transition et de transmission dépendent également du temps écoulé depuis l'infection/l'exposition initiale.
+  * Modélisation des flux de population inter-villes par des tirages aléatoires et application de paramètres de réduction proportionnelle pour simuler les mesures de contrôle (baisse des flux et baisse de la transmission locale).
 
 ## Démarche et Implémentation
 1. **Modèle de Base (SEIR Stochastique) :**
-   * Implémentation d'une dynamique où les probabilités de transmission, d'incubation et de guérison dépendent du temps écoulé depuis l'infection.
+   * Implémentation d'une dynamique où les probabilités de transmission, d'incubation et de guérison dépendent du temps écoulé depuis l'infection et d'aléatoire.
    * Simulation des flux d'individus (sains et exposés) entre trois villes distinctes (Paris, Lyon, Nice) avec Paris comme foyer initial (le foyer initiale étant modifiable, ainsi que le nombre d'infectés de base).
 2. **Simulation des Mesures de Contrôle :**
    * Mise en place de seuils de déclenchement d'alertes sanitaires (ici, activation de mesures dès lors que 1% de la population est exposée, ce paramètre étant modifiable).
@@ -26,7 +27,7 @@ Le but de cette simulation est de dépasser les limites du modèle déterministe
 3. **Analyse Statistique :**
    * Lancement de 100 simulations indépendantes pour moyenner les effets aléatoires et obtenir des indicateurs robustes (jours de pics, nombre maximal d'infectés, durée de l'épidémie).
 
-## Résultats et Recommandations
+## Résultats
 L'analyse des graphiques générés et des indicateurs épidémiques (disponibles dans le rapport complet) a mis en évidence une conclusion claire :
 * **La réduction des déplacements est inefficace :** Même avec une réduction drastique de 99% des déplacements inter-villes, le pic d'infection n'est quasiment pas impacté. La dynamique est seulement très légèrement retardée.
 * **Les mesures sanitaires sont déterminantes :** Réduire le taux de transmission (même de seulement 30% ou 40%) via des comportements individuels permet de diviser massivement le nombre d'infectés finaux et d'étouffer l'épidémie dans les villes périphériques.
