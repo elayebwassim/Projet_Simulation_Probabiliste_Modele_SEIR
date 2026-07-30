@@ -35,5 +35,5 @@ Ces résultats corroborent les conclusions de l'article étudié : freiner la tr
 
 ## Compétences démontrées
 * Traduction d'un article de recherche scientifique complexe en un code Python fonctionnel et optimisé.
-* Maîtrise des modèles compartimentaux (SEIR) et de la modélisation probabiliste (Loi Binomiale).
+* Maîtrise des modèles compartimentaux (SEIR) et de la modélisation probabiliste.
 * Capacité à générer, visualiser (DataViz) et interpréter des données pour guider des décisions stratégiques (Santé Publique).
